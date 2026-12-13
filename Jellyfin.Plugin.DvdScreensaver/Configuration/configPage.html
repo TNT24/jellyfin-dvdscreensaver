@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>DVD Screensaver</title>
+</head>
+<body>
+    <div id="DvdScreensaverConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-select,emby-checkbox,emby-textarea">
+        <style>
+            #DvdScreensaverConfigPage .dvdGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 8px 0 24px; }
+            #DvdScreensaverConfigPage .dvdCard { background: #000; border: 2px solid rgba(255,255,255,.12); border-radius: 8px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; text-align: center; }
+            #DvdScreensaverConfigPage .dvdCard:hover { border-color: rgba(255,255,255,.35); }
+            #DvdScreensaverConfigPage .dvdCard.selected { border-color: #00a4dc; box-shadow: 0 0 0 2px #00a4dc inset; }
+            #DvdScreensaverConfigPage .dvdThumb { height: 96px; display: flex; align-items: center; justify-content: center; }
+            #DvdScreensaverConfigPage .dvdName { font-size: .9em; opacity: .85; }
+            #DvdScreensaverConfigPage .dvdDelete { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: #aaa; font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+            #DvdScreensaverConfigPage .dvdDelete:hover { color: #ff5a5a; }
+            #DvdScreensaverConfigPage .dvdTag { position: absolute; top: 6px; left: 8px; font-size: .7em; letter-spacing: .08em; opacity: .5; }
+            #DvdScreensaverConfigPage .dvdAdd { background: rgba(255,255,255,.04); border-radius: 8px; padding: 16px 18px 6px; margin-bottom: 24px; }
+            #DvdScreensaverConfigPage .dvdMessage { min-height: 1.4em; margin: 6px 0 10px; }
+            #DvdScreensaverConfigPage .dvdMessage.error { color: #ff6b6b; }
+        </style>
+        <div data-role="content">
+            <div class="content-primary">
+                <h2 class="sectionTitle">DVD Screensaver</h2>
+                <p>The bouncing logo starts in the web client (browsers, Jellyfin Media Player, the Android TV app) after the set idle time. It never starts over a playing video. Set Jellyfin's own screensaver to None under Settings &gt; Display so the two don't overlap.</p>
+
+                <form id="DvdScreensaverConfigForm">
+                    <div class="checkboxContainer">
+                        <label class="emby-checkbox-label">
+                            <input id="Enabled" type="checkbox" is="emby-checkbox" />
+                            <span>Enabled</span>
+                        </label>
+                    </div>
+
+                    <h3 class="sectionTitle">Logo</h3>
+                    <p class="fieldDescription">Click a logo to use it. Custom logos can be deleted with ×.</p>
+                    <div id="DvdLogoGrid" class="dvdGrid"></div>
+
+                    <div class="dvdAdd">
+                        <h3 style="margin-top:0">Add a logo</h3>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="DvdNewName">Name</label>
+                            <input id="DvdNewName" type="text" is="emby-input" maxlength="60" />
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel" for="DvdNewFile" style="display:block;margin-bottom:6px">Upload a file (SVG, PNG, JPG, GIF or WebP, up to 1 MB)</label>
+                            <input id="DvdNewFile" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/gif,image/webp" />
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="DvdNewUrl">…or an image URL</label>
+                            <input id="DvdNewUrl" type="text" is="emby-input" />
+                        </div>
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="DvdNewSvg">…or paste SVG code</label>
+                            <textarea id="DvdNewSvg" is="emby-textarea" rows="4" style="font-family:monospace"></textarea>
+                            <div class="fieldDescription">In an SVG, parts filled with <code>currentColor</code> change colour on every bounce; other colours stay as they are.</div>
+                        </div>
+                        <div id="DvdAddMessage" class="dvdMessage"></div>
+                        <button is="emby-button" type="button" id="DvdAddLogo" class="raised emby-button"><span>Add logo</span></button>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="CustomText">Text for the Classic and Text logos</label>
+                        <input id="CustomText" type="text" is="emby-input" maxlength="16" />
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="TintImage" type="checkbox" is="emby-checkbox" />
+                            <span>Recolour image logos on every bounce</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">For PNG, JPG, GIF and WebP logos. Works best with a transparent PNG; turn off to show images in their own colours. Images from another site may need this off.</div>
+                    </div>
+
+                    <h3 class="sectionTitle">Behaviour</h3>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="IdleMinutes">Minutes idle before it starts</label>
+                        <input id="IdleMinutes" type="number" is="emby-input" min="0.25" step="0.25" />
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="LogoSize">Logo width (% of screen)</label>
+                        <input id="LogoSize" type="number" is="emby-input" min="3" max="60" step="1" />
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="Speed">Speed (pixels per second on a 1080p screen)</label>
+                        <input id="Speed" type="number" is="emby-input" min="10" max="2000" step="10" />
+                    </div>
+
+                    <div class="checkboxContainer">
+                        <label class="emby-checkbox-label">
+                            <input id="ShowCornerCounter" type="checkbox" is="emby-checkbox" />
+                            <span>Show the corner-hit counter</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer">
+                        <label class="emby-checkbox-label">
+                            <input id="RunDuringMusic" type="checkbox" is="emby-checkbox" />
+                            <span>Allow while music is playing</span>
+                        </label>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="InjectIntoWebClient" type="checkbox" is="emby-checkbox" />
+                            <span>Add the screensaver to the web client automatically</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Adds one script tag to the web client's index.html. Clients load it the next time they reload the page.</div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button"><span>Save</span></button>
+                        <button is="emby-button" type="button" id="DvdPreview" class="raised block emby-button"><span>Preview</span></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            (function () {
+                var pluginId = '94fc3871-478c-4fa7-8f46-7d100acef9e1';
+                var MAX_FILE = 1024 * 1024;
+                var page = document.querySelector('#DvdScreensaverConfigPage');
+                var checks = ['Enabled', 'TintImage', 'ShowCornerCounter', 'RunDuringMusic', 'InjectIntoWebClient'];
+                var texts = ['CustomText'];
+                var numbers = ['IdleMinutes', 'LogoSize', 'Speed'];
+                var state = { logoStyle: 'Classic', customLogos: [] };
+
+                function $(id) { return page.querySelector('#' + id); }
+
+                // The settings page shares the web client's document, so the screensaver script is
+                // usually loaded already; right after installing, load it here.
+                function withScript(cb) {
+                    if (window.DvdScreensaver) { cb(); return; }
+                    var s = document.createElement('script');
+                    s.src = ApiClient.getUrl('DvdScreensaver/script.js');
+                    s.onload = cb;
+                    document.body.appendChild(s);
+                }
+
+                function readForm(config) {
+                    checks.forEach(function (k) { config[k] = $(k).checked; });
+                    texts.forEach(function (k) { config[k] = $(k).value; });
+                    numbers.forEach(function (k) { config[k] = parseFloat($(k).value); });
+                    config.LogoStyle = state.logoStyle;
+                    config.CustomLogos = state.customLogos;
+                    return config;
+                }
+
+                function message(text, isError) {
+                    var el = $('DvdAddMessage');
+                    el.textContent = text || '';
+                    el.className = 'dvdMessage' + (isError ? ' error' : '');
+                }
+
+                function card(id, name, isCustom) {
+                    var el = document.createElement('div');
+                    el.className = 'dvdCard' + (state.logoStyle === id ? ' selected' : '');
+                    el.setAttribute('role', 'button');
+                    el.tabIndex = 0;
+                    var thumb = document.createElement('div');
+                    thumb.className = 'dvdThumb';
+                    var opts = readForm({});
+                    opts.LogoStyle = id;
+                    var holder = window.DvdScreensaver.renderThumbnail(opts, 140, '#ffffff');
+                    thumb.appendChild(holder);
+                    // Shrink tall logos to fit the box; images may finish loading a moment later.
+                    var fit = function () {
+                        var h = holder.offsetHeight;
+                        if (h > 96) {
+                            var w = Math.floor(holder.offsetWidth * 96 / h);
+                            holder.style.width = w + 'px';
+                            if (holder.firstChild) { holder.firstChild.style.width = w + 'px'; }
+                        }
+                    };
+                    setTimeout(fit, 0);
+                    setTimeout(fit, 400);
+                    setTimeout(fit, 1500);
+                    var label = document.createElement('div');
+                    label.className = 'dvdName';
+                    label.textContent = name;
+                    el.appendChild(thumb);
+                    el.appendChild(label);
+                    if (isCustom) {
+                        var tag = document.createElement('div');
+                        tag.className = 'dvdTag';
+                        tag.textContent = 'CUSTOM';
+                        el.appendChild(tag);
+                        var del = document.createElement('button');
+                        del.type = 'button';
+                        del.className = 'dvdDelete';
+                        del.title = 'Delete ' + name;
+                        del.textContent = '×';
+                        del.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            var logoId = id.slice(7);
+                            state.customLogos = state.customLogos.filter(function (l) { return l.Id !== logoId; });
+                            if (state.logoStyle === id) { state.logoStyle = 'Classic'; }
+                            renderGrid();
+                            message('Deleted "' + name + '". Click Save to keep the change.');
+                        });
+                        el.appendChild(del);
+                    }
+                    function choose() { state.logoStyle = id; renderGrid(); }
+                    el.addEventListener('click', choose);
+                    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+                    return el;
+                }
+
+                function renderGrid() {
+                    withScript(function () {
+                        var grid = $('DvdLogoGrid');
+                        grid.innerHTML = '';
+                        state.customLogos.forEach(function (l) { grid.appendChild(card('Custom:' + l.Id, l.Name || 'Untitled', true)); });
+                        window.DvdScreensaver.builtInLogos.forEach(function (b) { grid.appendChild(card(b.id, b.name, false)); });
+                    });
+                }
+
+                function addLogo(kind, content) {
+                    var name = $('DvdNewName').value.trim() || 'Custom logo ' + (state.customLogos.length + 1);
+                    var logo = { Id: 'logo-' + Date.now().toString(36), Name: name, Kind: kind, Content: content };
+                    state.customLogos.push(logo);
+                    state.logoStyle = 'Custom:' + logo.Id;
+                    $('DvdNewName').value = '';
+                    $('DvdNewFile').value = '';
+                    $('DvdNewUrl').value = '';
+                    $('DvdNewSvg').value = '';
+                    renderGrid();
+                    message('Added "' + name + '" and selected it. Click Save to keep it.');
+                }
+
+                $('DvdAddLogo').addEventListener('click', function () {
+                    var file = $('DvdNewFile').files[0];
+                    var url = $('DvdNewUrl').value.trim();
+                    var svg = $('DvdNewSvg').value.trim();
+                    if (file) {
+                        if (file.size > MAX_FILE) { message('That file is over 1 MB. Try a smaller or compressed version.', true); return; }
+                        var isSvg = /svg/i.test(file.type) || /\.svg$/i.test(file.name);
+                        if (!$('DvdNewName').value.trim()) { $('DvdNewName').value = file.name.replace(/\.[^.]+$/, ''); }
+                        var reader = new FileReader();
+                        reader.onload = function () {
+                            if (isSvg && !/<svg[\s>]/i.test(reader.result)) { message('That file does not look like an SVG.', true); return; }
+                            addLogo(isSvg ? 'svg' : 'image', reader.result);
+                        };
+                        reader.onerror = function () { message('Could not read that file.', true); };
+                        if (isSvg) { reader.readAsText(file); } else { reader.readAsDataURL(file); }
+                    } else if (svg) {
+                        if (!/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE[^>]*>\s*)?<svg[\s>]/i.test(svg)) { message('Paste the whole SVG, starting with <svg.', true); return; }
+                        addLogo('svg', svg);
+                    } else if (url) {
+                        if (!/^https?:\/\//i.test(url)) { message('The URL should start with http:// or https://', true); return; }
+                        addLogo('image', url);
+                    } else {
+                        message('Choose a file, enter an image URL, or paste SVG code first.', true);
+                    }
+                });
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    message('');
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        checks.forEach(function (k) { $(k).checked = !!config[k]; });
+                        texts.forEach(function (k) { $(k).value = config[k] || ''; });
+                        numbers.forEach(function (k) { $(k).value = config[k]; });
+                        state.logoStyle = config.LogoStyle || 'Classic';
+                        state.customLogos = config.CustomLogos || [];
+                        renderGrid();
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                $('CustomText').addEventListener('change', renderGrid);
+
+                page.querySelector('#DvdScreensaverConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        ApiClient.updatePluginConfiguration(pluginId, readForm(config)).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                            if (window.DvdScreensaver) { window.DvdScreensaver.reloadConfig(); }
+                        });
+                    });
+                    return false;
+                });
+
+                $('DvdPreview').addEventListener('click', function () {
+                    var overrides = readForm({});
+                    withScript(function () { window.DvdScreensaver.start(overrides); });
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

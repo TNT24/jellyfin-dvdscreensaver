@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>settings test</title></head>
+<body>
+<pre id="out">running</pre>
+<iframe id="f" src="../preview.html" style="width:1000px;height:900px"></iframe>
+<script>
+// Drives the settings preview: adds a pasted SVG that tries to run code, selects it, and starts the screensaver.
+var results = [];
+function check(name, ok) { results.push((ok ? 'PASS ' : 'FAIL ') + name); }
+document.getElementById('f').onload = function () {
+  var w = document.getElementById('f').contentWindow;
+  w.localStorage.removeItem('dvdScreensaverPreviewConfig');
+  setTimeout(function () {
+    var d = w.document;
+    check('grid has 7 built-in logos', d.querySelectorAll('.dvdCard').length === 7);
+    check('Classic selected by default', /Classic/.test((d.querySelector('.dvdCard.selected') || {}).textContent || ''));
+    check('thumbnails fit their box', Array.prototype.every.call(d.querySelectorAll('.dvdThumb > div'), function (t) { return t.offsetHeight <= 97; }));
+
+    d.getElementById('DvdNewName').value = 'Evil';
+    d.getElementById('DvdNewSvg').value = '<svg viewBox="0 0 10 10" onload="window.parent.pwned=1"><script>window.parent.pwned=2<\/script>' +
+      '<a href="javascript:window.parent.pwned=3"><circle cx="5" cy="5" r="4" fill="currentColor"/></a></svg>';
+    d.getElementById('DvdAddLogo').click();
+    setTimeout(function () {
+      var sel = d.querySelector('.dvdCard.selected');
+      check('added logo is selected', /Evil/.test(sel ? sel.textContent : ''));
+      var svg = sel && sel.querySelector('svg');
+      check('added logo renders', !!(svg && svg.querySelector('circle')));
+      check('script element removed', svg && !svg.querySelector('script'));
+      check('onload removed', svg && !svg.hasAttribute('onload'));
+      check('javascript: link removed', svg && !svg.querySelector('a').hasAttribute('href'));
+
+      d.querySelector('#DvdScreensaverConfigForm button[type=submit]').click();
+      d.getElementById('DvdPreview').click();
+      setTimeout(function () {
+        var saved = JSON.parse(w.localStorage.getItem('dvdScreensaverPreviewConfig') || '{}');
+        check('saved with 1 custom logo', (saved.CustomLogos || []).length === 1);
+        var o = d.querySelector('.dvdScreensaver svg circle');
+        check('screensaver shows the custom logo', !!o);
+        check('no code ran', window.pwned === undefined);
+        document.getElementById('out').textContent = 'RESULT\n' + results.join('\n');
+      }, 300);
+    }, 300);
+  }, 1500);
+};
+</script>
+</body></html>

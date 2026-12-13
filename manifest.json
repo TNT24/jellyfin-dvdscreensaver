@@ -1,0 +1,29 @@
+[
+    {
+        "guid":  "94fc3871-478c-4fa7-8f46-7d100acef9e1",
+        "name":  "DVD Screensaver",
+        "description":  "The old-school bouncing DVD logo as a screensaver for the Jellyfin web client.",
+        "overview":  "Bouncing-logo screensaver: changes colour on every bounce, flashes on corner hits and counts them. Retro logos built in, or upload your own.",
+        "owner":  "TNT24",
+        "category":  "General",
+        "imageUrl":  "https://raw.githubusercontent.com/TNT24/jellyfin-dvdscreensaver/main/assets/logo.png",
+        "versions":  [
+                         {
+                             "version":  "1.1.0.12",
+                             "changelog":  "First public release: the old-school bouncing logo as a screensaver for the Jellyfin web client. It changes colour on every bounce, flashes when it lands exactly in a corner, and keeps a corner-hit counter. Starts after a set idle time and never over a playing video. Any key, click, touch or real mouse move ends it, without also acting on the page behind. Logos: the classic DVD look with your own text, text only, and five retro logos with no text (disc, VHS tape, CRT TV, film reel, clapperboard). Add your own logos on the settings page: upload an SVG, PNG, JPG, GIF or WebP, give an image URL, or paste SVG code. Parts of an SVG filled with currentColor change colour on each bounce. Settings page with a thumbnail logo picker, idle time, size, speed, corner counter, music option and a Preview button. Builds for Jellyfin 12.x and 10.11.x, installed and updated from the plugin repository.",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.1.0/DvdScreensaver_1.1.0.12.zip",
+                             "checksum":  "5df76695e125e423f41c6013df21391a",
+                             "timestamp":  "2026-12-13T22:43:07.2935334Z"
+                         },
+                         {
+                             "version":  "1.1.0.11",
+                             "changelog":  "First public release: the old-school bouncing logo as a screensaver for the Jellyfin web client. It changes colour on every bounce, flashes when it lands exactly in a corner, and keeps a corner-hit counter. Starts after a set idle time and never over a playing video. Any key, click, touch or real mouse move ends it, without also acting on the page behind. Logos: the classic DVD look with your own text, text only, and five retro logos with no text (disc, VHS tape, CRT TV, film reel, clapperboard). Add your own logos on the settings page: upload an SVG, PNG, JPG, GIF or WebP, give an image URL, or paste SVG code. Parts of an SVG filled with currentColor change colour on each bounce. Settings page with a thumbnail logo picker, idle time, size, speed, corner counter, music option and a Preview button. Builds for Jellyfin 12.x and 10.11.x, installed and updated from the plugin repository.",
+                             "targetAbi":  "10.11.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.1.0/DvdScreensaver_1.1.0.11.zip",
+                             "checksum":  "6e566c242586f1a84e1549e647d75e4c",
+                             "timestamp":  "2026-12-13T22:43:07.2935334Z"
+                         }
+                     ]
+    }
+]
