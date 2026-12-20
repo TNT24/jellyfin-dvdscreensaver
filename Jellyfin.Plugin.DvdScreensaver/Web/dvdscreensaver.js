@@ -425,8 +425,20 @@
                 '<text x="120" y="54" text-anchor="middle" textLength="' + Math.min(228, text.length * fontSize * 0.75) + '" lengthAdjust="spacingAndGlyphs" ' +
                 'font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="' + fontSize + '" fill="currentColor">' +
                 escapeXml(text) + '</text></svg>';
+        } else if (text.replace(/\s+/g, '').toUpperCase() === 'DVD') {
+            // Classic with the default text: the DVD logo as the old screensavers showed it, slanted
+            // letters over a flat disc with a hole, drawn as paths so it looks the same on every device.
+            svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 133 400 184" width="100%" style="display:block">' +
+                '<path fill="currentColor" d="M89 138H200C206 150 207 172 206 185C205 205 185 232 140 232H66L81 167H120L111 212H135C158' +
+                ' 206 167 192 166 182C165 172 160 166 150 163C130 159 100 157 85 157Z"/>' +
+                '<path fill="currentColor" d="M196 138H233L252 203L301 138H335L328 157L239 258Z"/>' +
+                '<path fill="currentColor" d="M301 138H400C428 138 446 160 445 182C444 205 420 232 380 232H306L322 167H360L350 212H375' +
+                'C395 206 408 193 406 180C404 170 398 162 385 159C365 157 340 157 328 157Z"/>' +
+                '<path fill="currentColor" fill-rule="evenodd" d="M55 285A185 27 0 1 0 425 285A185 27 0 1 0 55 285ZM184 281A53 11 0 1 0' +
+                ' 290 281A53 11 0 1 0 184 281Z"/>' +
+                '</svg>';
         } else {
-            // Classic: heavy slanted lettering over a flat disc, the late-90s look.
+            // Classic with your own text: heavy slanted lettering over a flat disc, the late-90s look.
             svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="100%" style="display:block">' +
                 '<g transform="skewX(-12) translate(14 0)">' +
                 '<text x="120" y="72" text-anchor="middle" textLength="' + Math.min(220, text.length * 70) + '" lengthAdjust="spacingAndGlyphs" ' +

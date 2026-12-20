@@ -2,6 +2,9 @@
 
 The newest version goes first.
 
+## Unreleased
+- The Classic logo is now the proper DVD logo, as the old screensavers showed it: slanted DVD letters over a flat disc with a hole. It is drawn rather than typed, so it looks the same on every device. Your own text still shows as slanted lettering over a disc.
+
 ## 1.1.0 - 2026-12-13
 - First public release: the old-school bouncing logo as a screensaver for the Jellyfin web client. It changes colour on every bounce, flashes when it lands exactly in a corner, and keeps a corner-hit counter.
 - Starts after a set idle time and never over a playing video. Any key, click, touch or real mouse move ends it, without also acting on the page behind.
