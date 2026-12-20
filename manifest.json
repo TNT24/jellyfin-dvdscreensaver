@@ -9,6 +9,22 @@
         "imageUrl":  "https://raw.githubusercontent.com/TNT24/jellyfin-dvdscreensaver/main/assets/logo.png",
         "versions":  [
                          {
+                             "version":  "1.2.0.12",
+                             "changelog":  "The Classic logo is now the proper DVD logo, as the old screensavers showed it: slanted DVD letters over a flat disc with a hole. It is drawn rather than typed, so it looks the same on every device. Your own text still shows as slanted lettering over a disc. Custom SVG logos are cleaned more strictly: style blocks, animations, links to other files and outside URLs are removed, so a logo can no longer restyle Jellyfin pages or load anything from other sites. SVGs that set their colours in a style block lose those colours. Clients no longer download every custom logo on each page load: the settings come without them, and only the selected logo is fetched, once, and cached. The settings page allows up to 20 custom logos.",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.2.0/DvdScreensaver_1.2.0.12.zip",
+                             "checksum":  "40f20d109065b8e876e72d04a74d04f8",
+                             "timestamp":  "2026-12-20T22:16:29.0172037Z"
+                         },
+                         {
+                             "version":  "1.2.0.11",
+                             "changelog":  "The Classic logo is now the proper DVD logo, as the old screensavers showed it: slanted DVD letters over a flat disc with a hole. It is drawn rather than typed, so it looks the same on every device. Your own text still shows as slanted lettering over a disc. Custom SVG logos are cleaned more strictly: style blocks, animations, links to other files and outside URLs are removed, so a logo can no longer restyle Jellyfin pages or load anything from other sites. SVGs that set their colours in a style block lose those colours. Clients no longer download every custom logo on each page load: the settings come without them, and only the selected logo is fetched, once, and cached. The settings page allows up to 20 custom logos.",
+                             "targetAbi":  "10.11.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.2.0/DvdScreensaver_1.2.0.11.zip",
+                             "checksum":  "a2f6057cefe00601dc36526a0c4f899f",
+                             "timestamp":  "2026-12-20T22:16:29.0172037Z"
+                         },
+                         {
                              "version":  "1.1.0.12",
                              "changelog":  "First public release: the old-school bouncing logo as a screensaver for the Jellyfin web client. It changes colour on every bounce, flashes when it lands exactly in a corner, and keeps a corner-hit counter. Starts after a set idle time and never over a playing video. Any key, click, touch or real mouse move ends it, without also acting on the page behind. Logos: the classic DVD look with your own text, text only, and five retro logos with no text (disc, VHS tape, CRT TV, film reel, clapperboard). Add your own logos on the settings page: upload an SVG, PNG, JPG, GIF or WebP, give an image URL, or paste SVG code. Parts of an SVG filled with currentColor change colour on each bounce. Settings page with a thumbnail logo picker, idle time, size, speed, corner counter, music option and a Preview button. Builds for Jellyfin 12.x and 10.11.x, installed and updated from the plugin repository.",
                              "targetAbi":  "12.0.0.0",
