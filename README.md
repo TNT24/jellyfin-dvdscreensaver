@@ -79,7 +79,7 @@ A server plugin can't add a screensaver to the web client directly. So, on every
 <script data-plugin="DvdScreensaver" defer src="../DvdScreensaver/script.js?v=1.1.0.12"></script>
 ```
 
-The script and its settings are served by the plugin at `/DvdScreensaver/script.js` and `/DvdScreensaver/Config`. Uninstalling the plugin removes the tag.
+The script and its settings are served by the plugin at `/DvdScreensaver/script.js` and `/DvdScreensaver/Config`, and the selected custom logo at `/DvdScreensaver/Logo/{id}`. Uninstalling the plugin removes the tag.
 
 **If the server log says it can't write `index.html`** (common in Docker images, where the web folder is read-only), either give the Jellyfin user write access to the web folder, or turn off **Add the screensaver to the web client automatically** and add the tag above with a JavaScript-injection plugin.
 

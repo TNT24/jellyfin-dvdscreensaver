@@ -17,7 +17,8 @@
         speed: 180,
         showCornerCounter: true,
         runDuringMusic: true,
-        customLogos: []
+        customLogos: [], // only the settings page passes these (preview and thumbnails)
+        logo: null // the selected custom logo, as the server describes it: { id, kind, src }
     };
     var BUILT_IN = [
         { id: 'RetroDisc', name: 'Retro: Disc' },
@@ -381,6 +382,26 @@
 
         if (style.indexOf('custom:') === 0) {
             var logo = findCustom(options, styleId.slice(7));
+            // The server's settings name only the selected logo; its content is fetched (and cached) separately.
+            var ref = options.logo;
+            if ((!logo || !logo.content) && ref && ref.id === styleId.slice(7) && ref.src) {
+                var src = /^https?:\/\//i.test(ref.src) ? ref.src : base + ref.src;
+                if (ref.kind === 'svg') {
+                    if (!window.fetch) { fallback(); return; }
+                    fetch(src)
+                        .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+                        .then(function (markup) {
+                            var fetched = sanitizeSvg(markup);
+                            if (!fetched) { fallback(); return; }
+                            el.appendChild(fetched);
+                            done(el);
+                        })
+                        .catch(fallback);
+                } else {
+                    imageLogo(el, src, !!options.tintImage, width, fallback, done);
+                }
+                return;
+            }
             if (!logo || !logo.content) { fallback(); return; }
             if (logo.kind === 'svg') {
                 var node = sanitizeSvg(logo.content);

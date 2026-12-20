@@ -3,8 +3,8 @@ using MediaBrowser.Model.Plugins;
 namespace Jellyfin.Plugin.DvdScreensaver.Configuration;
 
 /// <summary>
-/// Settings for the DVD screensaver. Everything here is served to the web client anonymously,
-/// so never add anything secret.
+/// Settings for the DVD screensaver. Everything here can be read anonymously by the web client
+/// (settings via DvdScreensaverController.GetConfig, logos via GetLogo), so never add anything secret.
 /// </summary>
 public class PluginConfiguration : BasePluginConfiguration
 {
