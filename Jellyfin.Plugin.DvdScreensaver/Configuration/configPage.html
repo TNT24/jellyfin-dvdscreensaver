@@ -34,7 +34,7 @@
                     </div>
 
                     <h3 class="sectionTitle">Logo</h3>
-                    <p class="fieldDescription">Click a logo to use it. Custom logos can be deleted with ×.</p>
+                    <p class="fieldDescription">Click a logo to use it. Custom logos (up to 20) can be deleted with ×.</p>
                     <div id="DvdLogoGrid" class="dvdGrid"></div>
 
                     <div class="dvdAdd">
@@ -123,6 +123,8 @@
             (function () {
                 var pluginId = '94fc3871-478c-4fa7-8f46-7d100acef9e1';
                 var MAX_FILE = 1024 * 1024;
+                // Every logo is stored in the plugin's settings file and sent to this page, so keep the list short.
+                var MAX_LOGOS = 20;
                 var page = document.querySelector('#DvdScreensaverConfigPage');
                 var checks = ['Enabled', 'TintImage', 'ShowCornerCounter', 'RunDuringMusic', 'InjectIntoWebClient'];
                 var texts = ['CustomText'];
@@ -236,6 +238,7 @@
                     var file = $('DvdNewFile').files[0];
                     var url = $('DvdNewUrl').value.trim();
                     var svg = $('DvdNewSvg').value.trim();
+                    if (state.customLogos.length >= MAX_LOGOS) { message('You can add up to ' + MAX_LOGOS + ' logos. Delete one with × first.', true); return; }
                     if (file) {
                         if (file.size > MAX_FILE) { message('That file is over 1 MB. Try a smaller or compressed version.', true); return; }
                         var isSvg = /svg/i.test(file.type) || /\.svg$/i.test(file.name);
