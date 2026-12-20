@@ -265,8 +265,35 @@
         return { disc: disc, vhs: vhs, tv: tv, reel: reel, clapper: clapper };
     })();
 
+    // Elements dropped from custom SVGs: ones that run code or embed documents, <style> (its rules
+    // would apply to the whole page and can fetch URLs), and animations (<set>/<animate> can rewrite
+    // an href to javascript: after sanitizing).
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var SVG_BLOCKED = ['script', 'foreignobject', 'iframe', 'embed', 'object', 'style',
+        'animate', 'animatemotion', 'animatetransform', 'animatecolor', 'set', 'discard'];
+
+    // A CSS value is unsafe if it loads anything but a #fragment in this SVG: url(...) to elsewhere,
+    // image-set(...), or CSS escapes (which could spell url( so the checks miss it).
+    function unsafeCss(value) {
+        var v = String(value).replace(/\s+/g, '').toLowerCase();
+        if (v.indexOf('\\') !== -1 || v.indexOf('image-set(') !== -1) { return true; }
+        var re = /url\(/g;
+        while (re.exec(v)) {
+            var rest = v.slice(re.lastIndex);
+            if (!/^['"]?#/.test(rest)) { return true; }
+        }
+        return false;
+    }
+
+    // Keeps the safe declarations of a style attribute (editors such as Inkscape put all colours there).
+    function cleanStyle(style) {
+        return String(style).split(';').filter(function (decl) {
+            return /\S/.test(decl) && !unsafeCss(decl);
+        }).join(';');
+    }
+
     // Custom SVGs come from the server's settings. Only admins can set them, but strip anything
-    // that could run code anyway, since every client renders them.
+    // that could run code or load other URLs anyway, since every client renders them.
     function sanitizeSvg(markup) {
         if (!window.DOMParser) { return null; }
         var doc = new DOMParser().parseFromString(String(markup), 'image/svg+xml');
@@ -276,17 +303,27 @@
         var all = [root].concat(Array.prototype.slice.call(root.getElementsByTagName('*')));
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
-            var tag = el.nodeName.toLowerCase();
-            if (tag === 'script' || tag === 'foreignobject' || tag === 'iframe' || tag === 'embed' || tag === 'object') {
+            // localName, so a prefixed element (<html:style>) can't slip past.
+            var tag = String(el.localName || el.nodeName).toLowerCase();
+            var foreign = el.namespaceURI !== SVG_NS && el.namespaceURI !== root.namespaceURI;
+            var href = el.getAttribute('href') || el.getAttributeNS('http://www.w3.org/1999/xlink', 'href') || '';
+            if (foreign || SVG_BLOCKED.indexOf(tag) !== -1 ||
+                (tag === 'use' && String(href).replace(/\s+/g, '').indexOf('#') !== 0)) {
                 if (el.parentNode) { el.parentNode.removeChild(el); }
                 continue;
             }
             for (var j = el.attributes.length - 1; j >= 0; j--) {
                 var attr = el.attributes[j];
-                var name = attr.name.toLowerCase();
+                var name = String(attr.localName || attr.name).toLowerCase();
                 var value = String(attr.value).replace(/\s+/g, '').toLowerCase();
                 if (name.indexOf('on') === 0 ||
-                    ((name === 'href' || name === 'xlink:href') && value.indexOf('#') !== 0 && value.indexOf('data:image/') !== 0)) {
+                    (name === 'href' && value.indexOf('#') !== 0 && value.indexOf('data:image/') !== 0)) {
+                    el.removeAttribute(attr.name);
+                } else if (name === 'style') {
+                    var style = cleanStyle(attr.value);
+                    if (style) { el.setAttribute(attr.name, style); } else { el.removeAttribute(attr.name); }
+                } else if (unsafeCss(attr.value)) {
+                    // Presentation attributes such as fill="url(https://...)" load URLs too.
                     el.removeAttribute(attr.name);
                 }
             }

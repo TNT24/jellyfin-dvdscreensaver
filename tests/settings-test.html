@@ -37,10 +37,54 @@ document.getElementById('f').onload = function () {
         var o = d.querySelector('.dvdScreensaver svg circle');
         check('screensaver shows the custom logo', !!o);
         check('no code ran', window.pwned === undefined);
-        document.getElementById('out').textContent = 'RESULT\n' + results.join('\n');
+        w.DvdScreensaver.stop();
+        cssAndAnimationCases(w, d);
       }, 300);
     }, 300);
   }, 1500);
 };
+
+// A pasted SVG with page-wide CSS, URL fetches through CSS, animations that rewrite links, and external <use>.
+function cssAndAnimationCases(w, d) {
+  d.getElementById('DvdNewName').value = 'Sneaky';
+  d.getElementById('DvdNewSvg').value = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ' +
+      'xmlns:html="http://www.w3.org/1999/xhtml" xmlns:x="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">' +
+    '<style>body{display:none}</style>' +
+    '<html:style>body{display:none}</html:style>' +
+    '<defs><linearGradient id="g"><stop offset="0" stop-color="#fff"/></linearGradient></defs>' +
+    '<a id="lnk" href="#g"><set attributeName="href" to="javascript:window.parent.pwned=4"/>' +
+      '<animate attributeName="href" values="javascript:window.parent.pwned=5"/>' +
+      '<circle id="keep" cx="5" cy="5" r="4" fill="currentColor" style="stroke:red;fill:url(#g)"/></a>' +
+    '<rect id="cssurl" width="1" height="1" style="fill:blue;background:url(https://example.invalid/a.png)"/>' +
+    '<rect id="escaped" width="1" height="1" style="fill:u\\72l(https://example.invalid/b.svg#x)"/>' +
+    '<rect id="attrurl" width="1" height="1" fill="url(https://example.invalid/c.svg#x)" mask="url(#g)"/>' +
+    '<rect id="moving" width="1" height="1"><animateTransform attributeName="transform" type="rotate" to="90"/>' +
+      '<animateMotion path="M0 0 L1 1"/></rect>' +
+    '<use id="extuse" href="https://example.invalid/d.svg#x"/>' +
+    '<use id="extuse2" x:href="https://example.invalid/e.svg#x"/>' +
+    '<use id="localuse" xlink:href="#keep"/>' +
+    '</svg>';
+  d.getElementById('DvdAddLogo').click();
+  setTimeout(function () {
+    var sel = d.querySelector('.dvdCard.selected');
+    var svg = sel && sel.querySelector('svg');
+    check('second logo renders', !!(svg && svg.querySelector('#keep')));
+    check('<style> removed', svg && !svg.querySelector('style') && svg.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'style').length === 0);
+    check('page still visible', w.getComputedStyle(d.body).display !== 'none');
+    check('<set>/<animate*> removed', svg && !svg.querySelector('set, animate, animateTransform, animateMotion'));
+    check('local link href kept', svg && svg.querySelector('#lnk').getAttribute('href') === '#g');
+    check('local url() and colours kept in style', svg && /stroke:\s*red/.test(svg.querySelector('#keep').getAttribute('style')) &&
+      /url\(#g\)/.test(svg.querySelector('#keep').getAttribute('style')));
+    check('external url() dropped from style, rest kept', svg && /fill:\s*blue/.test(svg.querySelector('#cssurl').getAttribute('style') || '') &&
+      !/url/.test(svg.querySelector('#cssurl').getAttribute('style') || ''));
+    check('escaped url() dropped', svg && !/72/.test(svg.querySelector('#escaped').getAttribute('style') || ''));
+    check('external url() attribute dropped, local kept', svg && !svg.querySelector('#attrurl').hasAttribute('fill') &&
+      svg.querySelector('#attrurl').getAttribute('mask') === 'url(#g)');
+    check('external <use> removed', svg && !svg.querySelector('#extuse') && !svg.querySelector('#extuse2'));
+    check('local <use> kept', svg && !!svg.querySelector('#localuse'));
+    check('no code ran (2)', window.pwned === undefined);
+    document.getElementById('out').textContent = 'RESULT\n' + results.join('\n');
+  }, 300);
+}
 </script>
 </body></html>
