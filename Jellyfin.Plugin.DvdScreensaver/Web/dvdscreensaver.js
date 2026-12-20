@@ -369,15 +369,20 @@
                 escapeXml(text) + '</text></svg>';
         } else if (text.replace(/\s+/g, '').toUpperCase() === 'DVD') {
             // Classic with the default text: the bouncing DVD Video logo, letters drawn as paths
-            // so they look the same on every device, over a flat disc with VIDEO cut out.
+            // (VIDEO too) so they look the same on every device, over a flat disc with VIDEO cut out.
             svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="100%" style="display:block">' +
-                '<path fill="currentColor" fill-rule="evenodd" transform="translate(5.3 0) scale(0.946 1) skewX(-14) translate(16 0)" d="' +
-                'M2 6H46C72 6 84 19 84 36C84 53 72 66 46 66H2ZM21 20H44C59 20 65 27 65 36C65 45 59 52 44 52H21Z' +
-                'M80 6H100L113 44L132 6H152L120 70H107Z' +
-                'M151 6H195C221 6 233 19 233 36C233 53 221 66 195 66H151ZM170 20H193C208 20 214 27 214 36C214 45 208 52 193 52H170Z"/>' +
-                '<ellipse cx="120" cy="103" rx="112" ry="22" fill="currentColor"/>' +
-                '<text x="124.5" y="111.5" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" ' +
-                'font-size="22" letter-spacing="9" fill="#000">VIDEO</text>' +
+                '<g transform="translate(23.84 4) scale(0.9153 1.05) skewX(-18)">' +
+                '<path fill="currentColor" fill-rule="evenodd" d="M0 0H50C78 0 92 14 92 30C92 46 78 60 50 60H0ZM18 13H48C65 13 73 20 73' +
+                ' 30C73 40 65 47 48 47H18Z"/>' +
+                '<path fill="currentColor" fill-rule="evenodd" d="M84 0H105L120 40L140 0H161L126 68H114Z"/>' +
+                '<path fill="currentColor" fill-rule="evenodd" d="M146 0H196C224 0 238 14 238 30C238 46 224 60 196 60H146ZM164 13H194C211' +
+                ' 13 219 20 219 30C219 40 211 47 194 47H164Z"/>' +
+                '</g>' +
+                '<ellipse cx="120" cy="101" rx="108" ry="20" fill="currentColor"/>' +
+                '<path fill="#000" fill-rule="evenodd" transform="translate(70.41 92.50)" d="M0 0H4.83L8.07 12.38L11.32 0H16.15L10.38 17' +
+                'H5.76ZM25.15 0H29.35V17H25.15ZM38.35 0H44.3A8.5 8.5 0 0 1 44.3 17H38.35ZM42.55 4.2V12.8H44.3A4.3 4.3 0 0 0 44.3 4.2Z' +
+                'M61.8 0H74.04V3.78H66V6.61H72.82V10.39H66V13.22H74.04V17H61.8ZM83.04 8.5A8.07 8.5 0 1 0 99.19 8.5A8.07 8.5 0 1 0 83.04' +
+                ' 8.5ZM87.24 8.5A3.87 4.51 0 1 1 94.99 8.5A3.87 4.51 0 1 1 87.24 8.5Z"/>' +
                 '</svg>';
         } else {
             // Classic with your own text: heavy slanted lettering over a flat disc, the late-90s look.
