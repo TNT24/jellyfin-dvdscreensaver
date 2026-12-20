@@ -53,7 +53,7 @@ The settings page, where you pick a logo or add your own:
 
 Click a logo on the settings page to use it.
 
-- **Classic:** the bouncing DVD Video logo. Change the text to put your own slanted lettering over a disc instead.
+- **Classic:** the bouncing DVD logo. Change the text to put your own slanted lettering over a disc instead.
 - **Text only:** just your text.
 - **Retro, no text:** disc, VHS tape, CRT TV, film reel and clapperboard.
 

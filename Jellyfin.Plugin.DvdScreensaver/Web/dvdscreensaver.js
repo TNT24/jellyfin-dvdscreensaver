@@ -368,21 +368,16 @@
                 'font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="' + fontSize + '" fill="currentColor">' +
                 escapeXml(text) + '</text></svg>';
         } else if (text.replace(/\s+/g, '').toUpperCase() === 'DVD') {
-            // Classic with the default text: the bouncing DVD Video logo, letters drawn as paths
-            // (VIDEO too) so they look the same on every device, over a flat disc with VIDEO cut out.
-            svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="100%" style="display:block">' +
-                '<g transform="translate(23.84 4) scale(0.9153 1.05) skewX(-18)">' +
-                '<path fill="currentColor" fill-rule="evenodd" d="M0 0H50C78 0 92 14 92 30C92 46 78 60 50 60H0ZM18 13H48C65 13 73 20 73' +
-                ' 30C73 40 65 47 48 47H18Z"/>' +
-                '<path fill="currentColor" fill-rule="evenodd" d="M84 0H105L120 40L140 0H161L126 68H114Z"/>' +
-                '<path fill="currentColor" fill-rule="evenodd" d="M146 0H196C224 0 238 14 238 30C238 46 224 60 196 60H146ZM164 13H194C211' +
-                ' 13 219 20 219 30C219 40 211 47 194 47H164Z"/>' +
-                '</g>' +
-                '<ellipse cx="120" cy="101" rx="108" ry="20" fill="currentColor"/>' +
-                '<path fill="#000" fill-rule="evenodd" transform="translate(70.41 92.50)" d="M0 0H4.83L8.07 12.38L11.32 0H16.15L10.38 17' +
-                'H5.76ZM25.15 0H29.35V17H25.15ZM38.35 0H44.3A8.5 8.5 0 0 1 44.3 17H38.35ZM42.55 4.2V12.8H44.3A4.3 4.3 0 0 0 44.3 4.2Z' +
-                'M61.8 0H74.04V3.78H66V6.61H72.82V10.39H66V13.22H74.04V17H61.8ZM83.04 8.5A8.07 8.5 0 1 0 99.19 8.5A8.07 8.5 0 1 0 83.04' +
-                ' 8.5ZM87.24 8.5A3.87 4.51 0 1 1 94.99 8.5A3.87 4.51 0 1 1 87.24 8.5Z"/>' +
+            // Classic with the default text: the DVD logo as the old screensavers showed it, slanted
+            // letters over a flat disc with a hole, drawn as paths so it looks the same on every device.
+            svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 133 400 184" width="100%" style="display:block">' +
+                '<path fill="currentColor" d="M89 138H200C206 150 207 172 206 185C205 205 185 232 140 232H66L81 167H120L111 212H135C158' +
+                ' 206 167 192 166 182C165 172 160 166 150 163C130 159 100 157 85 157Z"/>' +
+                '<path fill="currentColor" d="M196 138H233L252 203L301 138H335L328 157L239 258Z"/>' +
+                '<path fill="currentColor" d="M301 138H400C428 138 446 160 445 182C444 205 420 232 380 232H306L322 167H360L350 212H375' +
+                'C395 206 408 193 406 180C404 170 398 162 385 159C365 157 340 157 328 157Z"/>' +
+                '<path fill="currentColor" fill-rule="evenodd" d="M55 285A185 27 0 1 0 425 285A185 27 0 1 0 55 285ZM184 281A53 11 0 1 0' +
+                ' 290 281A53 11 0 1 0 184 281Z"/>' +
                 '</svg>';
         } else {
             // Classic with your own text: heavy slanted lettering over a flat disc, the late-90s look.
