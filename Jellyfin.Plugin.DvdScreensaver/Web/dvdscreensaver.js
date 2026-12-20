@@ -367,8 +367,20 @@
                 '<text x="120" y="54" text-anchor="middle" textLength="' + Math.min(228, text.length * fontSize * 0.75) + '" lengthAdjust="spacingAndGlyphs" ' +
                 'font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="' + fontSize + '" fill="currentColor">' +
                 escapeXml(text) + '</text></svg>';
+        } else if (text.replace(/\s+/g, '').toUpperCase() === 'DVD') {
+            // Classic with the default text: the bouncing DVD Video logo, letters drawn as paths
+            // so they look the same on every device, over a flat disc with VIDEO cut out.
+            svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="100%" style="display:block">' +
+                '<path fill="currentColor" fill-rule="evenodd" transform="translate(5.3 0) scale(0.946 1) skewX(-14) translate(16 0)" d="' +
+                'M2 6H46C72 6 84 19 84 36C84 53 72 66 46 66H2ZM21 20H44C59 20 65 27 65 36C65 45 59 52 44 52H21Z' +
+                'M80 6H100L113 44L132 6H152L120 70H107Z' +
+                'M151 6H195C221 6 233 19 233 36C233 53 221 66 195 66H151ZM170 20H193C208 20 214 27 214 36C214 45 208 52 193 52H170Z"/>' +
+                '<ellipse cx="120" cy="103" rx="112" ry="22" fill="currentColor"/>' +
+                '<text x="124.5" y="111.5" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" ' +
+                'font-size="22" letter-spacing="9" fill="#000">VIDEO</text>' +
+                '</svg>';
         } else {
-            // Classic: heavy slanted lettering over a flat disc, the late-90s look.
+            // Classic with your own text: heavy slanted lettering over a flat disc, the late-90s look.
             svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="100%" style="display:block">' +
                 '<g transform="skewX(-12) translate(14 0)">' +
                 '<text x="120" y="72" text-anchor="middle" textLength="' + Math.min(220, text.length * 70) + '" lengthAdjust="spacingAndGlyphs" ' +
