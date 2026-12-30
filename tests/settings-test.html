@@ -14,6 +14,9 @@ document.getElementById('f').onload = function () {
     var d = w.document;
     check('grid has 7 built-in logos', d.querySelectorAll('.dvdCard').length === 7);
     check('Classic selected by default', /Classic/.test((d.querySelector('.dvdCard.selected') || {}).textContent || ''));
+    check('all device kinds ticked by default', d.querySelectorAll('[id^=RunOn]:checked').length === 3);
+    check('says what this device is', /counts as (desktop|TV|mobile)/.test(d.getElementById('DvdThisDevice').textContent));
+    d.getElementById('RunOnMobile').checked = false;
     check('thumbnails fit their box', Array.prototype.every.call(d.querySelectorAll('.dvdThumb > div'), function (t) { return t.offsetHeight <= 97; }));
 
     d.getElementById('DvdNewName').value = 'Evil';
@@ -34,6 +37,7 @@ document.getElementById('f').onload = function () {
       setTimeout(function () {
         var saved = JSON.parse(w.localStorage.getItem('dvdScreensaverPreviewConfig') || '{}');
         check('saved with 1 custom logo', (saved.CustomLogos || []).length === 1);
+        check('device choice saved', saved.RunOnMobile === false && saved.RunOnTv === true && saved.RunOnDesktop === true);
         var o = d.querySelector('.dvdScreensaver svg circle');
         check('screensaver shows the custom logo', !!o);
         check('no code ran', window.pwned === undefined);

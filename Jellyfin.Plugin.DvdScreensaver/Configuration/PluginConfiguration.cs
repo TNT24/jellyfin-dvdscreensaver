@@ -41,6 +41,15 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets a value indicating whether the screensaver may start while music is playing.</summary>
     public bool RunDuringMusic { get; set; } = true;
 
+    /// <summary>Gets or sets a value indicating whether the screensaver runs on computers.</summary>
+    public bool RunOnDesktop { get; set; } = true;
+
+    /// <summary>Gets or sets a value indicating whether the screensaver runs on TVs.</summary>
+    public bool RunOnTv { get; set; } = true;
+
+    /// <summary>Gets or sets a value indicating whether the screensaver runs on phones and tablets.</summary>
+    public bool RunOnMobile { get; set; } = true;
+
     /// <summary>Gets or sets the logos added on the settings page.</summary>
     /// <remarks>Starts empty: the XML serializer appends to whatever list the constructor makes.</remarks>
     public List<CustomLogo> CustomLogos { get; set; } = [];

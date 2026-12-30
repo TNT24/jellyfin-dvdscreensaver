@@ -47,6 +47,7 @@ The settings page, where you pick a logo or add your own:
 - **Any key, click, touch or real mouse move ends it.** The key or click that wakes the screen doesn't also act on the page behind it, and a nudge of the desk doesn't count.
 - **Corner hits** flash the screen and add to a counter in the corner (can be hidden).
 - **Size and speed** are set as a share of the screen, so it looks the same on a phone and a 4K TV.
+- **Choose the devices** it runs on: desktop, TV, mobile. All are on by default.
 - **Preview** button on the settings page.
 
 ## Logos
@@ -70,6 +71,8 @@ Under **Add a logo**, upload an SVG, PNG, JPG, GIF or WebP (up to 1 MB), give an
 ## Where it runs
 
 Anything that uses the Jellyfin web client: browsers, Jellyfin Media Player / Jellyfin Desktop, and the Android and Android TV apps. Fully native clients (Swiftfin, Roku, Kodi, Infuse and so on) don't run the web client, so they won't show it.
+
+Under **Devices** on the settings page you can turn it off for desktop, TV or mobile (phones and tablets). The kind of device is worked out from the browser, and anything using Jellyfin's TV layout counts as a TV. The page also says what the device you're on counts as. A phone or tablet browser set to request desktop sites may count as desktop.
 
 ## How it works
 

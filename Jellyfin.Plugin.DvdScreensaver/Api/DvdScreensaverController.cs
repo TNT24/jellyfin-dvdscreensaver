@@ -66,6 +66,9 @@ public class DvdScreensaverController : ControllerBase
             Speed = config.Speed,
             ShowCornerCounter = config.ShowCornerCounter,
             RunDuringMusic = config.RunDuringMusic,
+            RunOnDesktop = config.RunOnDesktop,
+            RunOnTv = config.RunOnTv,
+            RunOnMobile = config.RunOnMobile,
             Logo = DescribeSelectedLogo(config)
         };
     }
@@ -209,6 +212,15 @@ public class DvdScreensaverController : ControllerBase
 
         /// <summary>Gets or sets a value indicating whether the screensaver may start while music is playing.</summary>
         public bool RunDuringMusic { get; set; }
+
+        /// <summary>Gets or sets a value indicating whether the screensaver runs on computers.</summary>
+        public bool RunOnDesktop { get; set; }
+
+        /// <summary>Gets or sets a value indicating whether the screensaver runs on TVs.</summary>
+        public bool RunOnTv { get; set; }
+
+        /// <summary>Gets or sets a value indicating whether the screensaver runs on phones and tablets.</summary>
+        public bool RunOnMobile { get; set; }
 
         /// <summary>Gets or sets the selected custom logo, or null when a built-in logo is selected.</summary>
         public LogoRef? Logo { get; set; }

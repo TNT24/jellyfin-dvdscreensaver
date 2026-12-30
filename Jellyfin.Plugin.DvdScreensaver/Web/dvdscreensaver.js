@@ -17,6 +17,9 @@
         speed: 180,
         showCornerCounter: true,
         runDuringMusic: true,
+        runOnDesktop: true,
+        runOnTv: true,
+        runOnMobile: true,
         customLogos: [], // only the settings page passes these (preview and thumbnails)
         logo: null // the selected custom logo, as the server describes it: { id, kind, src }
     };
@@ -68,6 +71,26 @@
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (json) { if (json) { cfg = extend({}, DEFAULTS, normalize(json)); } })
             .catch(function () { /* keep the last settings */ });
+    }
+
+    // What kind of device this is: 'Desktop', 'Tv' or 'Mobile' (as in the runOn... settings).
+    function deviceType() {
+        var ua = navigator.userAgent || '';
+        // Jellyfin's TV layout counts as a TV, so a PC set up for the living room does too.
+        if (/(^|\s)layout-tv(\s|$)/.test(document.documentElement.className) ||
+            /\bTV\b|SmartTV|GoogleTV|AppleTV|HbbTV|Tizen|Web0S|webOS|NetCast|BRAVIA|VIDAA|CrKey|\bAFT[A-Z0-9]+|Xbox|PlayStation/i.test(ua)) {
+            return 'Tv';
+        }
+        if (/Windows NT/.test(ua)) { return 'Desktop'; }
+        // An iPad says it is a Mac, but no Mac has a touch screen.
+        if (/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+            return 'Mobile';
+        }
+        return 'Desktop';
+    }
+
+    function allowedHere() {
+        return !!cfg.enabled && cfg['runOn' + deviceType()] !== false;
     }
 
     function mediaPlaying(selector) {
@@ -625,14 +648,14 @@
     });
 
     function tick() {
-        if (active || !cfg.enabled) { return; }
+        if (active || !allowedHere()) { return; }
         if (document.visibilityState && document.visibilityState !== 'visible') { lastActivity = Date.now(); return; }
         if (mediaPlaying('video') || (!cfg.runDuringMusic && mediaPlaying('audio'))) { lastActivity = Date.now(); return; }
 
         var idleMs = Math.max(0.1, Number(cfg.idleMinutes) || 5) * 60000;
         if (Date.now() - lastActivity >= idleMs) {
             // Pick up settings changed since the page loaded, then start.
-            loadConfig().then(function () { if (cfg.enabled && !active) { start(); } });
+            loadConfig().then(function () { if (allowedHere() && !active) { start(); } });
             lastActivity = Date.now(); // avoid starting twice while the fetch runs
         }
     }
@@ -641,6 +664,7 @@
         start: start,
         stop: stop,
         reloadConfig: loadConfig,
+        deviceType: deviceType,
         builtInLogos: BUILT_IN,
         renderThumbnail: function (options, width, color) { return renderThumbnail(normalize(options), width, color); },
         resetCornerHits: function () { saveCornerHits(0); }

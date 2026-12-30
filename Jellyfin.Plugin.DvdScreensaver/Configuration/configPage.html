@@ -73,6 +73,23 @@
                         <div class="fieldDescription checkboxFieldDescription">For PNG, JPG, GIF and WebP logos. Works best with a transparent PNG; turn off to show images in their own colours. Images from another site may need this off.</div>
                     </div>
 
+                    <h3 class="sectionTitle">Devices</h3>
+                    <p class="fieldDescription">The screensaver only starts on the kinds of device ticked here. Anything using Jellyfin's TV layout counts as a TV.<span id="DvdThisDevice"></span></p>
+                    <div class="checkboxContainer" style="display:block">
+                        <label class="emby-checkbox-label">
+                            <input id="RunOnDesktop" type="checkbox" is="emby-checkbox" />
+                            <span>Desktop</span>
+                        </label>
+                        <label class="emby-checkbox-label">
+                            <input id="RunOnTv" type="checkbox" is="emby-checkbox" />
+                            <span>TV</span>
+                        </label>
+                        <label class="emby-checkbox-label">
+                            <input id="RunOnMobile" type="checkbox" is="emby-checkbox" />
+                            <span>Mobile (phones and tablets)</span>
+                        </label>
+                    </div>
+
                     <h3 class="sectionTitle">Behaviour</h3>
                     <div class="inputContainer">
                         <label class="inputLabel inputLabelUnfocused" for="IdleMinutes">Minutes idle before it starts</label>
@@ -126,7 +143,7 @@
                 // Every logo is stored in the plugin's settings file and sent to this page, so keep the list short.
                 var MAX_LOGOS = 20;
                 var page = document.querySelector('#DvdScreensaverConfigPage');
-                var checks = ['Enabled', 'TintImage', 'ShowCornerCounter', 'RunDuringMusic', 'InjectIntoWebClient'];
+                var checks = ['Enabled', 'TintImage', 'ShowCornerCounter', 'RunDuringMusic', 'RunOnDesktop', 'RunOnTv', 'RunOnMobile', 'InjectIntoWebClient'];
                 var texts = ['CustomText'];
                 var numbers = ['IdleMinutes', 'LogoSize', 'Speed'];
                 var state = { logoStyle: 'Classic', customLogos: [] };
@@ -221,6 +238,15 @@
                     });
                 }
 
+                function showThisDevice() {
+                    withScript(function () {
+                        // A script cached from an older version can't tell.
+                        if (!window.DvdScreensaver.deviceType) { return; }
+                        var names = { Desktop: 'desktop', Tv: 'TV', Mobile: 'mobile' };
+                        $('DvdThisDevice').textContent = ' This device counts as ' + names[window.DvdScreensaver.deviceType()] + '.';
+                    });
+                }
+
                 function addLogo(kind, content) {
                     var name = $('DvdNewName').value.trim() || 'Custom logo ' + (state.customLogos.length + 1);
                     var logo = { Id: 'logo-' + Date.now().toString(36), Name: name, Kind: kind, Content: content };
@@ -271,6 +297,7 @@
                         state.logoStyle = config.LogoStyle || 'Classic';
                         state.customLogos = config.CustomLogos || [];
                         renderGrid();
+                        showThisDevice();
                         Dashboard.hideLoadingMsg();
                     });
                 });
