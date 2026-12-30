@@ -2,6 +2,9 @@
 
 The newest version goes first.
 
+## 1.3.0 - 2026-12-30
+- Choose which devices the screensaver runs on: desktop, TV and mobile (phones and tablets) can each be turned on or off on the settings page. All are on by default. Anything using Jellyfin's TV layout counts as a TV.
+
 ## 1.2.1 - 2026-12-30
 - Custom SVG logos are checked more strictly: a file that is really an HTML page dressed up as an SVG is refused.
 
