@@ -299,14 +299,16 @@
         if (!window.DOMParser) { return null; }
         var doc = new DOMParser().parseFromString(String(markup), 'image/svg+xml');
         var root = doc.documentElement;
-        if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) { return null; }
+        // The namespace too: <svg xmlns="http://www.w3.org/1999/xhtml"> is really HTML. Having none at all is fine.
+        var ns = root && root.namespaceURI;
+        if (!root || root.nodeName.toLowerCase() !== 'svg' || (ns && ns !== SVG_NS) || doc.getElementsByTagName('parsererror').length) { return null; }
 
         var all = [root].concat(Array.prototype.slice.call(root.getElementsByTagName('*')));
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
             // localName, so a prefixed element (<html:style>) can't slip past.
             var tag = String(el.localName || el.nodeName).toLowerCase();
-            var foreign = el.namespaceURI !== SVG_NS && el.namespaceURI !== root.namespaceURI;
+            var foreign = el.namespaceURI !== SVG_NS && (ns || el.namespaceURI);
             var href = el.getAttribute('href') || el.getAttributeNS('http://www.w3.org/1999/xlink', 'href') || '';
             if (foreign || SVG_BLOCKED.indexOf(tag) !== -1 ||
                 (tag === 'use' && String(href).replace(/\s+/g, '').indexOf('#') !== 0)) {

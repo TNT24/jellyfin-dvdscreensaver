@@ -83,7 +83,14 @@ function cssAndAnimationCases(w, d) {
     check('external <use> removed', svg && !svg.querySelector('#extuse') && !svg.querySelector('#extuse2'));
     check('local <use> kept', svg && !!svg.querySelector('#localuse'));
     check('no code ran (2)', window.pwned === undefined);
-    document.getElementById('out').textContent = 'RESULT\n' + results.join('\n');
+    // HTML dressed up as an SVG.
+    d.getElementById('DvdNewName').value = 'Html';
+    d.getElementById('DvdNewSvg').value = '<svg xmlns="http://www.w3.org/1999/xhtml"><iframe srcdoc="x"></iframe><img src="x" alt="y"/></svg>';
+    d.getElementById('DvdAddLogo').click();
+    setTimeout(function () {
+      check('HTML root refused', !d.querySelector('.dvdCard iframe, .dvdCard img[alt=y]'));
+      document.getElementById('out').textContent = 'RESULT\n' + results.join('\n');
+    }, 300);
   }, 300);
 }
 </script>
