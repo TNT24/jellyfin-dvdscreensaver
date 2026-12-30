@@ -9,6 +9,22 @@
         "imageUrl":  "https://raw.githubusercontent.com/TNT24/jellyfin-dvdscreensaver/main/assets/logo.png",
         "versions":  [
                          {
+                             "version":  "1.3.0.12",
+                             "changelog":  "Choose which devices the screensaver runs on: desktop, TV and mobile (phones and tablets) can each be turned on or off on the settings page. All are on by default. Anything using Jellyfin\u0027s TV layout counts as a TV.",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.3.0/DvdScreensaver_1.3.0.12.zip",
+                             "checksum":  "159e43e6b0023d033ec91587038db598",
+                             "timestamp":  "2026-12-30T20:53:08.4194293Z"
+                         },
+                         {
+                             "version":  "1.3.0.11",
+                             "changelog":  "Choose which devices the screensaver runs on: desktop, TV and mobile (phones and tablets) can each be turned on or off on the settings page. All are on by default. Anything using Jellyfin\u0027s TV layout counts as a TV.",
+                             "targetAbi":  "10.11.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.3.0/DvdScreensaver_1.3.0.11.zip",
+                             "checksum":  "ed9be2d36c86c89ee6ef57c0685d1f5b",
+                             "timestamp":  "2026-12-30T20:53:08.4194293Z"
+                         },
+                         {
                              "version":  "1.2.1.12",
                              "changelog":  "Custom SVG logos are checked more strictly: a file that is really an HTML page dressed up as an SVG is refused.",
                              "targetAbi":  "12.0.0.0",
