@@ -2,6 +2,9 @@
 
 The newest version goes first.
 
+## 1.2.1 - 2026-12-30
+- Custom SVG logos are checked more strictly: a file that is really an HTML page dressed up as an SVG is refused.
+
 ## 1.2.0 - 2026-12-20
 - The Classic logo is now the proper DVD logo, as the old screensavers showed it: slanted DVD letters over a flat disc with a hole. It is drawn rather than typed, so it looks the same on every device. Your own text still shows as slanted lettering over a disc.
 - Custom SVG logos are cleaned more strictly: style blocks, animations, links to other files and outside URLs are removed, so a logo can no longer restyle Jellyfin pages or load anything from other sites. SVGs that set their colours in a style block lose those colours.
