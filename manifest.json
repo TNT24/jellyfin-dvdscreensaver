@@ -9,6 +9,22 @@
         "imageUrl":  "https://raw.githubusercontent.com/TNT24/jellyfin-dvdscreensaver/main/assets/logo.png",
         "versions":  [
                          {
+                             "version":  "1.2.1.12",
+                             "changelog":  "Custom SVG logos are checked more strictly: a file that is really an HTML page dressed up as an SVG is refused.",
+                             "targetAbi":  "12.0.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.2.1/DvdScreensaver_1.2.1.12.zip",
+                             "checksum":  "d95b71d7479b09a1bed89f2f1055b858",
+                             "timestamp":  "2026-12-30T13:48:14.7047156Z"
+                         },
+                         {
+                             "version":  "1.2.1.11",
+                             "changelog":  "Custom SVG logos are checked more strictly: a file that is really an HTML page dressed up as an SVG is refused.",
+                             "targetAbi":  "10.11.0.0",
+                             "sourceUrl":  "https://github.com/TNT24/jellyfin-dvdscreensaver/releases/download/v1.2.1/DvdScreensaver_1.2.1.11.zip",
+                             "checksum":  "51825de02cdcb9965b14b4092b6781e9",
+                             "timestamp":  "2026-12-30T13:48:14.7047156Z"
+                         },
+                         {
                              "version":  "1.2.0.12",
                              "changelog":  "The Classic logo is now the proper DVD logo, as the old screensavers showed it: slanted DVD letters over a flat disc with a hole. It is drawn rather than typed, so it looks the same on every device. Your own text still shows as slanted lettering over a disc. Custom SVG logos are cleaned more strictly: style blocks, animations, links to other files and outside URLs are removed, so a logo can no longer restyle Jellyfin pages or load anything from other sites. SVGs that set their colours in a style block lose those colours. Clients no longer download every custom logo on each page load: the settings come without them, and only the selected logo is fetched, once, and cached. The settings page allows up to 20 custom logos.",
                              "targetAbi":  "12.0.0.0",
